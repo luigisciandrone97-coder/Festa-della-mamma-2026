@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Giardino dei Ricordi - Festa della Mamma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #f7e1d7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        .title-font { font-family: 'Dancing Script', cursive; }
+        .fade-in { animation: fadeIn 1.2s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); border: 1px solid rgba(255,182,193,0.3); }
+        .btn-magic {
+            background: linear-gradient(to right, #ff9a9e 0%, #fecfef 100%);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-magic:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(255, 154, 158, 0.4); }
+    </style>
+</head>
+<body>
+
+<div id="game-container" class="max-w-2xl w-full mx-4 p-8 rounded-[2rem] shadow-2xl card fade-in text-center">
+    <!-- Contenuto dinamico gestito da JS -->
+</div>
+
+<script>
+    const state = {
+        step: 0
+    };
+
+    const storySteps = [
+        {
+            title: "Benvenuta nel Tuo Giardino",
+            text: "Oggi i fiori sbocciano solo per te. Noi tre — Carmelo, Luigi e Giuseppe — abbiamo preparato un piccolo viaggio tra i ricordi e le persone che rendono la tua vita (e la nostra) un vero capolavoro.",
+            image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=600",
+            button: "Inizia il viaggio",
+            action: () => nextStep()
+        },
+        {
+            title: "La Maestra dal Cuore d'Oro",
+            text: "Ogni giorno semini conoscenza e amore. Sei una maestra straordinaria, capace di guidare i tuoi alunni con una dedizione unica. Quest'anno il piccolo <strong>Jacopo</strong> è davvero fortunato ad averti al suo fianco: i suoi progressi sono il frutto della tua pazienza, della tua professionalità e del tuo splendido sorriso.",
+            image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=600",
+            button: "Continua a sognare",
+            action: () => nextStep()
+        },
+        {
+            title: "Le Radici a Ravanusa",
+            text: "Il cuore torna sempre dove tutto è iniziato. I tuoi genitori, <strong>Giuseppe e Paola</strong>, ti aspettano con gioia per le vacanze estive a <strong>Ravanusa</strong>, sapendo che la casa si riempie di luce solo quando arrivi tu. <br><br>E con loro, c'è tutto l'affetto della tua grande famiglia: le tue cognate Luisa e Antonella, i fratelli Vito e Lillo, i cognati Franco e Angelo. Tutti ti vogliono un bene infinito.",
+            image: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&q=80&w=600",
+            button: "Verso nuovi orizzonti",
+            action: () => nextStep()
+        },
+        {
+            title: "I Viaggi dell'Anima con Carmelo",
+            text: "Insieme a Carmelo hai vissuto momenti magici che restano scolpiti nel cuore. Ricordi la splendida vacanza in <strong>Albania</strong>, tra le strade e il mare di <strong>Durazzo</strong>? E l'incanto della <strong>Crociera nel Mediterraneo</strong>? Sono onde, tramonti e sorrisi che hanno reso il vostro legame unico e indissolubile.",
+            image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&q=80&w=600",
+            button: "Un ultimo pensiero",
+            action: () => nextStep()
+        },
+        {
+            title: "Grazie di Essere Tu",
+            text: "Luigi ha 29 anni, Giuseppe ne ha 26... ma grazie a te non smetteranno mai di sentirsi i tuoi bambini, protetti dal tuo amore. Grazie infinitamente per tutto quello che fai, per la forza che ci trasmetti e per la bellezza che porti nelle nostre vite ogni singolo giorno. Sei il nostro porto sicuro.",
+            image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&q=80&w=600",
+            button: "Apri il cuore",
+            action: () => confetti()
+        }
+    ];
+
+    function render() {
+        const container = document.getElementById('game-container');
+        const data = storySteps[state.step];
+        
+        container.innerHTML = `
+            <h1 class="title-font text-4xl text-pink-700 mb-6">${data.title}</h1>
+            <div class="mb-6 overflow-hidden rounded-2xl shadow-md border-4 border-white">
+                <img src="${data.image}" alt="Ricordo" class="w-full h-56 object-cover transform hover:scale-105 transition duration-1000">
+            </div>
+            <p class="text-gray-700 text-lg leading-relaxed mb-8">
+                ${data.text}
+            </p>
+            <button onclick="handleButtonClick()" class="btn-magic text-white font-bold py-4 px-10 rounded-full shadow-lg text-lg">
+                ${data.button}
+            </button>
+        `;
+    }
+
+    function handleButtonClick() {
+        storySteps[state.step].action();
+    }
+
+    function nextStep() {
+        if (state.step < storySteps.length - 1) {
+            state.step++;
+            const container = document.getElementById('game-container');
+            container.classList.remove('fade-in');
+            void container.offsetWidth;
+            container.classList.add('fade-in');
+            render();
+        }
+    }
+
+    function confetti() {
+        const container = document.getElementById('game-container');
+        container.innerHTML = `
+            <h1 class="title-font text-5xl text-pink-700 mb-8">Buona Festa della Mamma!</h1>
+            <p class="text-xl text-gray-700 mb-8 leading-relaxed italic">
+                "Grazie infinitamente per tutto quello che fai e per quello che sei per noi."
+            </p>
+            <div class="space-y-4 mb-10">
+                <p class="text-2xl font-bold text-pink-600 title-font italic">Con tutto il nostro amore,</p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-12 text-2xl font-medium text-gray-800">
+                    <span class="border-b-2 border-pink-200 px-2">Carmelo</span>
+                    <span class="border-b-2 border-pink-200 px-2">Luigi</span>
+                    <span class="border-b-2 border-pink-200 px-2">Giuseppe</span>
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 text-4xl mb-8 animate-bounce">
+                <span>🌹</span><span>❤️</span><span>✨</span>
+            </div>
+            <button onclick="location.reload()" class="text-sm text-pink-400 hover:text-pink-600 transition underline uppercase tracking-widest">Rivi i nostri ricordi</button>
+        `;
+    }
+
+    window.onload = render;
+</script>
+
+</body>
+</html>
